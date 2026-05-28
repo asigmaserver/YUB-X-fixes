@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YUB-X | Official Quick-Fix Guide</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #050505;
+            --accent: #ff49db;
+            --accent-glow: rgba(255, 73, 219, 0.3);
+            --surface: rgba(15, 15, 15, 0.6);
+            --border: rgba(255, 73, 219, 0.15);
+        }
+
+        body {
+            background-color: var(--bg);
+            color: #fff;
+            font-family: 'Space Grotesk', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Yub-X Main Site Aesthetic */
+        .bg-grid {
+            position: fixed;
+            inset: 0;
+            background-image: linear-gradient(to right, rgba(255, 73, 219, 0.05) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(255, 73, 219, 0.05) 1px, transparent 1px);
+            background-size: 40px 40px;
+            z-index: -1;
+            mask-image: radial-gradient(circle at center, black, transparent 90%);
+        }
+
+        .glow-orb {
+            position: fixed;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+            z-index: -1;
+            filter: blur(80px);
+            pointer-events: none;
+        }
+
+        .glass {
+            background: var(--surface);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+        }
+
+        .text-neon {
+            color: var(--accent);
+            text-shadow: 0 0 10px var(--accent-glow);
+        }
+
+        .btn-yubx {
+            background: linear-gradient(90deg, #ff49db, #db2777);
+            border: none;
+            padding: 10px 24px;
+            border-radius: 8px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: 0.3s;
+            box-shadow: 0 0 20px var(--accent-glow);
+        }
+
+        .btn-yubx:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 30px var(--accent-glow);
+        }
+
+        .issue-header {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: #111;
+            border-left: 4px solid var(--accent);
+            padding: 12px 20px;
+            margin-bottom: 16px;
+            border-radius: 0 8px 8px 0;
+        }
+
+        code {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 2px 6px;
+            border-radius: 4px;
+            color: var(--accent);
+        }
+
+        .step-card {
+            padding: 24px;
+            margin-bottom: 24px;
+            transition: 0.3s;
+        }
+
+        .step-card:hover {
+            border-color: rgba(255, 73, 219, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .info-bar {
+            background: rgba(255, 73, 219, 0.1);
+            border: 1px solid var(--border);
+            padding: 15px;
+            border-radius: 12px;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-grid"></div>
+    <div class="glow-orb" style="top: -200px; left: -200px;"></div>
+    <div class="glow-orb" style="bottom: -200px; right: -200px; opacity: 0.5;"></div>
+
+    <!-- Header / Nav -->
+    <nav class="flex justify-between items-center px-8 py-6 max-w-7xl mx-auto">
+        <div class="flex items-center gap-3">
+            <img src="https://cdn.yub-x.net/logo.png" alt="" class="h-10" onerror="this.src='https://sc01.alicdn.com/kf/A32cf7b0dbe3c45a3a363389a27852140b.png';">
+            <span class="text-2xl font-extrabold italic tracking-tighter uppercase">YUB-X</span>
+        </div>
+        <div class="flex gap-6 items-center">
+            <a href="index.html" class="uppercase text-xs font-bold tracking-widest opacity-60 hover:opacity-100 transition">Back to Portfolio</a>
+            <a href="https://yub-x.net/" class="btn-yubx text-xs">Official Site</a>
+        </div>
+    </nav>
+
+    <main class="max-w-4xl mx-auto px-6 py-20">
+        
+        <div class="text-center mb-16">
+            <h1 class="text-5xl md:text-6xl font-black uppercase italic tracking-tighter mb-6">
+                Welcome to the <span class="text-neon">YuB-X quick-fix guide</span> ⬇
+            </h1>
+            <div class="info-bar max-w-2xl mx-auto">
+                <code class="text-sm">READ CAREFULLY:</code> If you are experiencing issues with Yub X, please locate your specific error below and follow the instructions.
+            </div>
+        </div>
+
+        <!-- Quick Troubleshooting -->
+        <section class="mb-20">
+            <h2 class="text-xs uppercase tracking-[0.4em] text-zinc-500 mb-8 font-bold">Priority Troubleshooting</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="glass p-6 border-l-4 border-yellow-500">
+                    <h3 class="font-bold mb-2 uppercase text-sm">No button to initialize gateway?</h3>
+                    <p class="text-zinc-400 text-sm leading-relaxed">
+                        <b>Sync your clock.</b> This only happens when the system clock is out of sync.
+                    </p>
+                </div>
+                <div class="glass p-6 border-l-4 border-blue-500">
+                    <h3 class="font-bold mb-2 uppercase text-sm">Injector taking too long?</h3>
+                    <p class="text-zinc-400 text-sm leading-relaxed">
+                        Open <b>Bin Folder</b> (3 dots) and run the injector manually <b>AS ADMINISTRATOR</b>.
+                    </p>
+                </div>
+                <div class="glass p-6 border-l-4 border-red-500">
+                    <h3 class="font-bold mb-2 uppercase text-sm">HttpGet "Ugc" Error?</h3>
+                    <p class="text-zinc-400 text-sm leading-relaxed">
+                        Go to <b>Settings -> Behavior -> Safe Mode</b> and turn it <b>OFF</b>, then restart Roblox.
+                    </p>
+                </div>
+                <div class="glass p-6 border-l-4 border-green-500">
+                    <h3 class="font-bold mb-2 uppercase text-sm">Roblox logs not appearing?</h3>
+                    <p class="text-zinc-400 text-sm leading-relaxed">
+                        YuB-X enables Console Redirection by default. Check <b>Settings -> Behavior -> Console Redirection</b>.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Issue List -->
+        <section class="space-y-12">
+            <h2 class="text-xs uppercase tracking-[0.4em] text-zinc-500 mb-8 font-bold">Error Directory</h2>
+
+            <!-- Issue 1 -->
+            <div class="glass step-card">
+                <div class="issue-header text-sm font-bold uppercase tracking-widest text-zinc-300">
+                    [ISSUE] 1 | Could not Download Injector
+                </div>
+                <div class="pl-5 space-y-4">
+                    <p class="text-zinc-400 text-sm italic">Use VPN - <a href="https://1.1.1.1" class="text-neon underline">https://1.1.1.1</a></p>
+                    <p class="text-zinc-400 text-sm">Or Download manually and put in bin folder:</p>
+                    <a href="https://cdn.yub-x.net/injector.exe" class="inline-block bg-white/5 border border-white/10 px-4 py-2 rounded text-xs font-bold hover:bg-white/10 transition uppercase tracking-widest">Download Injector</a>
+                </div>
+            </div>
+
+            <!-- Issue 2 -->
+            <div class="glass step-card">
+                <div class="issue-header text-sm font-bold uppercase tracking-widest text-zinc-300">
+                    [ISSUE] 2 | Crash shortly after inject
+                </div>
+                <div class="pl-5 space-y-4">
+                    <div class="space-y-2">
+                        <p class="text-zinc-400 text-sm">1. Install <a href="https://fishstrap.app" class="text-neon underline">Fishstrap</a>.</p>
+                        <p class="text-zinc-400 text-sm">2. In <b>Fishstraps Settings -> FastFlags</b> change Rendering mode to <code>Direct3D 11</code>.</p>
+                        <p class="text-zinc-400 text-sm">3. Download Visual C++ Runtimes:</p>
+                    </div>
+                    <div class="flex gap-4">
+                        <a href="https://download.visualstudio.microsoft.com/download/pr/6f02464a-5e9b-486d-a506-c99a17db9a83/8995548DFFFCDE7C49987029C764355612BA6850EE09A7B6F0FDDC85BDC5C280/VC_redist.x64.exe" class="text-[10px] uppercase font-bold text-zinc-500 hover:text-white transition">Runtimes x64</a>
+                        <a href="https://download.visualstudio.microsoft.com/download/pr/1c82a588-774f-4cd2-930d-9380f7e34e75/E7267C1BDF9237C0B4A28CF027C382B97AA909934F84F1C92D3FB9F04173B33E/VC_redist.x86.exe" class="text-[10px] uppercase font-bold text-zinc-500 hover:text-white transition">Runtimes x86</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Issue 3 -->
+            <div class="glass step-card">
+                <div class="issue-header text-sm font-bold uppercase tracking-widest text-zinc-300">
+                    [ISSUE] 3 | Could not Inject: Roblox Version Mismatch
+                </div>
+                <div class="pl-5 space-y-4">
+                    <p class="text-zinc-400 text-sm">Install <a href="https://rdd.weao.gg/?channel=LIVE&binaryType=WindowsPlayer&version=version-6776addb8fbc4d17" class="text-neon underline">Roblox LIVE Version</a>. Extract to a folder, then launch <code>RobloxPlayerBeta</code> from that folder.</p>
+                </div>
+            </div>
+
+            <!-- Issue 4 & 5 -->
+            <div class="glass step-card">
+                <div class="issue-header text-sm font-bold uppercase tracking-widest text-zinc-300">
+                    [ISSUE] 4-5 | ERR_SIGNATURE / Checksum Mismatch
+                </div>
+                <div class="pl-5 space-y-4">
+                    <p class="text-zinc-400 text-sm">Go to <b>Windows Settings -> Time -> Sync Clock/Time</b>. If checksum fails, replace the DLL in bin folder:</p>
+                    <a href="https://cdn.yub-x.net/yubx.dll" class="inline-block bg-white/5 border border-white/10 px-4 py-2 rounded text-xs font-bold hover:bg-white/10 transition uppercase tracking-widest">Download Yub-X DLL</a>
+                </div>
+            </div>
+
+            <!-- Issue 6-8 -->
+            <div class="glass step-card">
+                <div class="issue-header text-sm font-bold uppercase tracking-widest text-zinc-300">
+                    [ISSUE] 6-8 | Injection Failed / AV Block
+                </div>
+                <div class="pl-5 space-y-4 text-sm text-zinc-400">
+                    <p>1. Download Runtimes (see Issue 2).</p>
+                    <p>2. Disable Anti-Virus if injector won't open.</p>
+                    <p>3. <b>How to open bin folder:</b> Open Yub-X -> Click ⋯ (three dots) -> Open bin folder.</p>
+                    <p>4. Place <code>injector.exe</code> and <code>yubx.dll</code> there manually.</p>
+                </div>
+            </div>
+
+            <!-- Issue 9-10 -->
+            <div class="glass step-card">
+                <div class="issue-header text-sm font-bold uppercase tracking-widest text-zinc-300">
+                    [ISSUE] 9-10 | Auto-Update Loop / Suspicious
+                </div>
+                <div class="pl-5 space-y-4 text-sm text-zinc-400">
+                    <p>1. Disable Anti-Virus and restart PC.</p>
+                    <p>2. Delete these folders:</p>
+                    <ul class="list-disc pl-5 space-y-2 opacity-80">
+                        <li><code>%appdata%\com.YUB-X.ui</code></li>
+                        <li><code>%localappdata%\yubx</code></li>
+                        <li><code>%localappdata%\com.YUB-X.ui</code></li>
+                    </ul>
+                    <p>3. Reinstall from official source.</p>
+                </div>
+            </div>
+
+            <!-- Issue 11-13 -->
+            <div class="glass step-card">
+                <div class="issue-header text-sm font-bold uppercase tracking-widest text-zinc-300">
+                    [ISSUE] 11-13 | Session / Integrity / JSON Error
+                </div>
+                <div class="pl-5 space-y-4 text-sm text-zinc-400">
+                    <p>1. Update to the latest version for "Session Invalid".</p>
+                    <p>2. Use VPN (<a href="https://1.1.1.1" class="text-neon underline">1.1.1.1</a>) for Integrity check and JSON parse errors.</p>
+                </div>
+            </div>
+
+        </section>
+
+        <footer class="mt-40 pt-20 border-t border-white/5 text-center">
+            <p class="text-[10px] text-zinc-600 uppercase tracking-[0.5em] font-black italic">YuB-X Archive • Technical Support Division</p>
+        </footer>
+
+    </main>
+
+</body>
+</html>
